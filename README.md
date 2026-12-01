@@ -1,3 +1,5 @@
+[AraucaniaAGR]]👉🏻👉🏻👉🏻 (https://aleorellanaf.github.io/AraucaniaAGR/frontend/)
+
 # AraucaníaAGR
 
 Plataforma Offline-First para productores y agrónomos de La Araucanía (PWA + API FastAPI + SQL Server).
