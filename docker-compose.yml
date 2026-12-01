@@ -1,0 +1,39 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    container_name: araucania_sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "PasswordSeguro123!"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+
+  backend:
+    build: ./backend
+    container_name: araucania_backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - sqlserver
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DB_SERVER=sqlserver
+      - DB_NAME=AraucaniaAGR_DB
+      - DB_USER=sa
+      - DB_PASSWORD=PasswordSeguro123!
+    volumes:
+      - ./backend:/app
+
+  frontend:
+    image: nginx:alpine
+    container_name: araucania_frontend
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+
+volumes:
+  sqlserver_data:

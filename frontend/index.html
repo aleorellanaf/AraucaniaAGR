@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AraucaníaAGR — Plataforma Web Modular Offline-First para gestión agrícola y dosificación NPK en La Araucanía.">
+  <title>AraucaníaAGR — Gestión Agrícola Inteligente</title>
+  <meta name="theme-color" content="#0d1a12">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="img/icon-192.png">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. PANTALLA DE BIENVENIDA (PORTADA OFFLINE-FIRST)
+       ======================================================================== -->
+  <section id="welcomeScreen" class="welcome-screen" aria-label="Pantalla de bienvenida AraucaníaAGR">
+    <div class="welcome-card">
+      <div class="ambient-orb ambient-orb-1"></div>
+      <div class="ambient-orb ambient-orb-2"></div>
+      <div class="ambient-orb ambient-orb-3"></div>
+
+      <div class="ambient-particles" aria-hidden="true">
+        <span class="particle-dot" style="left: 12%; width: 5px; height: 5px; animation-duration: 11s; animation-delay: 0s;"></span>
+        <span class="particle-dot" style="left: 26%; width: 7px; height: 7px; animation-duration: 14s; animation-delay: 2s;"></span>
+        <span class="particle-dot" style="left: 41%; width: 4px; height: 4px; animation-duration: 10s; animation-delay: 4.5s;"></span>
+        <span class="particle-dot" style="left: 58%; width: 6px; height: 6px; animation-duration: 13s; animation-delay: 1.2s;"></span>
+        <span class="particle-dot" style="left: 74%; width: 5px; height: 5px; animation-duration: 12s; animation-delay: 3.4s;"></span>
+        <span class="particle-dot" style="left: 87%; width: 7px; height: 7px; animation-duration: 15s; animation-delay: 0.8s;"></span>
+      </div>
+
+      <svg class="botanical-bg-svg" viewBox="0 0 400 800" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="leaf-sway-1" d="M-40 160 C 60 120, 150 200, 130 320 C 50 310, -20 240, -40 160 Z" fill="#2d543b"/>
+        <path class="leaf-sway-2" d="M440 100 C 310 110, 240 210, 270 340 C 360 310, 420 220, 440 100 Z" fill="#356145"/>
+        <path class="leaf-sway-3" d="M-30 620 C 90 540, 210 590, 230 740 C 110 770, 10 710, -30 620 Z" fill="#254731"/>
+        <path class="leaf-sway-4" d="M430 560 C 320 520, 230 600, 250 740 C 350 730, 410 660, 430 560 Z" fill="#2f593e"/>
+      </svg>
+
+      <div class="welcome-glass-frame">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10.5px] font-semibold tracking-wider uppercase bg-white/10 text-[#d7e7c8] border border-white/15 mb-5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#B2E32A]"></span>
+          La Araucanía · Offline-First
+        </span>
+
+        <!-- Logo hidratado dinámicamente para evitar duplicación SVG -->
+        <div class="welcome-logo-ring mb-5">
+          <div class="welcome-logo-inner" data-brand-logo="welcome"></div>
+        </div>
+
+        <h1 class="font-serif-brand text-3xl font-bold tracking-tight text-white">
+          Araucanía<span class="text-[#B2E32A]">AGR</span>
+        </h1>
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#d7e7c8] mt-1">
+          Cultiva con Precisión
+        </p>
+
+        <p class="text-xs text-white/75 leading-relaxed mt-3.5 px-1">
+          Gestión integral de predios, bitácora sin conexión, control de bodega y dosificación NPK para la agricultura de La Araucanía.
+        </p>
+
+        <div class="w-full grid grid-cols-3 gap-2 mt-5">
+          <div class="bg-white/5 border border-white/10 rounded-2xl py-2.5 px-1.5">
+            <span class="block text-base">📡</span>
+            <span class="block text-[10.5px] font-semibold text-white/85 mt-0.5">Modo Offline</span>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl py-2.5 px-1.5">
+            <span class="block text-base">🧪</span>
+            <span class="block text-[10.5px] font-semibold text-white/85 mt-0.5">Dosis NPK</span>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl py-2.5 px-1.5">
+            <span class="block text-base">🌦️</span>
+            <span class="block text-[10.5px] font-semibold text-white/85 mt-0.5">Alertas Clima</span>
+          </div>
+        </div>
+
+        <button type="button" onclick="AuthModule.goToLogin()"
+                class="btn-sage-pill w-full mt-6 font-bold text-sm py-3.5 px-6 rounded-full flex items-center justify-center gap-2.5">
+          <span>Comenzar</span>
+          <span class="text-base">→</span>
+        </button>
+
+        <div class="flex items-center gap-1.5 mt-5" aria-hidden="true">
+          <span class="w-4 h-1.5 rounded-full bg-[#B2E32A]"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-white/30"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-white/30"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       2. PANTALLA DE INICIO DE SESIÓN Y SELECCIÓN DE PERFIL (RF-01)
+       ======================================================================== -->
+  <section id="loginScreen" class="welcome-screen hidden-screen" aria-label="Inicio de sesión AraucaníaAGR">
+    <div class="welcome-card overflow-y-auto">
+      <div class="ambient-orb ambient-orb-1"></div>
+      <div class="ambient-orb ambient-orb-2"></div>
+
+      <svg class="botanical-bg-svg" viewBox="0 0 400 800" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="leaf-sway-1" d="M-40 160 C 60 120, 150 200, 130 320 C 50 310, -20 240, -40 160 Z" fill="#2d543b"/>
+        <path class="leaf-sway-2" d="M440 100 C 310 110, 240 210, 270 340 C 360 310, 420 220, 440 100 Z" fill="#356145"/>
+        <path class="leaf-sway-3" d="M-30 620 C 90 540, 210 590, 230 740 C 110 770, 10 710, -30 620 Z" fill="#254731"/>
+      </svg>
+
+      <div class="welcome-glass-frame !max-w-[390px] !py-6 !px-5">
+        <div class="w-full flex items-center justify-between mb-3">
+          <button type="button" onclick="AuthModule.backToWelcome()"
+                  class="text-[11px] font-semibold text-white/70 hover:text-white flex items-center gap-1 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full">
+            <span>←</span>
+            <span>Inicio</span>
+          </button>
+          <span class="text-[10.5px] font-bold uppercase tracking-wider text-[#B2E32A]">Acceso Modular</span>
+        </div>
+
+        <h2 class="font-serif-brand text-2xl font-bold text-white">Inicia Sesión</h2>
+        <p class="text-xs text-white/70 mt-0.5">Selecciona tu perfil para adaptar la plataforma</p>
+
+        <div class="w-full space-y-2.5 mt-4 text-left">
+          <button type="button" id="roleCardAgricultor" onclick="AuthModule.selectLoginRole('AGRICULTOR')"
+                  class="w-full rounded-2xl p-3.5 border transition text-left bg-[#B2E32A]/15 border-[#B2E32A] shadow-lg">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl">🚜</span>
+                <div>
+                  <strong class="block text-sm font-bold text-white">Agricultor / Productor</strong>
+                  <span class="block text-[10.5px] text-[#d7e7c8]">Operación en terreno & Offline-First</span>
+                </div>
+              </div>
+              <span id="checkRoleAgricultor" class="w-5 h-5 rounded-full bg-[#B2E32A] text-[#0d1f12] text-xs font-extrabold flex items-center justify-center">✓</span>
+            </div>
+            <p class="text-[10px] text-white/75 mt-2 leading-relaxed">
+              • Registrar labores diarias y consultar historial<br>
+              • Gestionar predios con GPS, cultivos y uso de insumos<br>
+              • Trabajar sin conexión y sincronizar datos
+            </p>
+          </button>
+
+          <button type="button" id="roleCardAgronomo" onclick="AuthModule.selectLoginRole('AGRONOMO')"
+                  class="w-full rounded-2xl p-3.5 border transition text-left bg-white/5 border-white/15 hover:bg-white/10">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl">👨‍🌾</span>
+                <div>
+                  <strong class="block text-sm font-bold text-white">Ingeniero Agrónomo</strong>
+                  <span class="block text-[10.5px] text-white/65">Supervisión técnica & Prescripciones</span>
+                </div>
+              </div>
+              <span id="checkRoleAgronomo" class="w-5 h-5 rounded-full border border-white/30 text-transparent text-xs font-extrabold flex items-center justify-center">✓</span>
+            </div>
+            <p class="text-[10px] text-white/75 mt-2 leading-relaxed">
+              • Revisar labores y seguimiento por agricultor<br>
+              • Supervisar estado técnico de predios y cultivos<br>
+              • Recomendar labores, recetas y dosis NPK
+            </p>
+          </button>
+        </div>
+
+        <form onsubmit="AuthModule.login(event)" class="w-full space-y-2.5 mt-4 text-left">
+          <div>
+            <label for="loginEmailInput" class="block text-[10.5px] font-semibold text-white/70 mb-1">Usuario o Correo Institucional</label>
+            <input type="email" id="loginEmailInput" required value="jgonzalez@prediorobles.cl"
+                   class="glass-input w-full rounded-xl px-3.5 py-2.5 text-xs font-medium">
+          </div>
+          <div>
+            <label for="loginPassInput" class="block text-[10.5px] font-semibold text-white/70 mb-1">Contraseña</label>
+            <input type="password" id="loginPassInput" required value="••••••••"
+                   class="glass-input w-full rounded-xl px-3.5 py-2.5 text-xs font-medium">
+          </div>
+          <button type="submit" class="btn-sage-pill w-full mt-2 font-bold text-sm py-3 rounded-full flex items-center justify-center gap-2">
+            <span id="loginSubmitLabel">Ingresar como Agricultor</span>
+            <span>→</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. APLICACIÓN PRINCIPAL MODULAR
+       ======================================================================== -->
+  <div id="mainAppShell" class="app-container" style="display:none;">
+
+    <!-- ENCABEZADO GLOBAL FIJO -->
+    <header class="app-fixed-header px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <div onclick="AuthModule.backToWelcome()" title="Volver a la portada" class="flex items-center gap-2.5 min-w-0 cursor-pointer">
+          <div class="brand-logo-badge flex items-center justify-center" data-brand-logo="header"></div>
+          <div class="truncate">
+            <div class="flex items-center gap-1.5">
+              <h1 class="font-serif-brand text-base font-bold tracking-tight text-white leading-tight truncate">
+                Araucanía<span class="text-[#B2E32A]">AGR</span>
+              </h1>
+              <span id="headerRoleBadge" class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-[#B2E32A]/20 text-[#B2E32A] border border-[#B2E32A]/35">
+                Agricultor
+              </span>
+            </div>
+            <p id="headerUserSubtitle" class="text-[11px] text-white/60 font-medium truncate">
+              José González · Productor
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="topSyncBtn" onclick="SyncEngine.syncAll()" style="display:none;"
+                  class="bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-bold px-2.5 py-1.5 rounded-full transition flex items-center gap-1">
+            <span>🔄</span>
+            <span>Sync (<span id="topSyncCount">0</span>)</span>
+          </button>
+
+          <button type="button" id="connStatusBtn" onclick="SyncEngine.toggleNetworkSimulation()"
+                  title="Toca para simular corte o retorno de señal en terreno"
+                  class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-[#B2E32A]/15 border border-[#B2E32A]/35 text-[#d7e7c8] transition">
+            <span id="connDot" class="w-2 h-2 rounded-full bg-[#B2E32A]"></span>
+            <span id="connLabel">Online</span>
+          </button>
+
+          <button type="button" onclick="UI.openModal('modalSqlInspector')" title="Ver consola SQL Server y Backend FastAPI"
+                  class="px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-sky-500/20 hover:bg-sky-500/30 border border-sky-300/35 text-sky-200 transition">
+            🗄️ SQL
+          </button>
+
+          <button type="button" onclick="AuthModule.logout()" title="Cambiar de rol o cerrar sesión"
+                  class="px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-white/10 hover:bg-white/15 border border-white/15 text-white/80 transition">
+            🚪
+          </button>
+        </div>
+      </div>
+
+      <div id="offlineBanner" style="display:none;"
+           class="mt-2.5 bg-amber-500/15 border border-amber-400/30 rounded-2xl px-3 py-2 flex items-center justify-between gap-2 text-[11.5px] text-amber-200">
+        <span>📡 <strong>Sin Señal:</strong> Sesión local activa · Guardando en caché.</span>
+        <button type="button" onclick="SyncEngine.toggleNetworkSimulation()" class="underline font-bold text-[#B2E32A] whitespace-nowrap">
+          Reconectar
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         VISTA 1: PREDIO, CLIMA, ALERTAS E INDICACIONES
+         ====================================================================== -->
+    <main id="view-predio" class="tab-view active px-4 pt-3 space-y-4">
+
+      <!-- Selector Compacto del Predio Activo -->
+      <div class="glass-card rounded-3xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="parcelSelect" class="text-[10.5px] font-bold uppercase tracking-wider text-white/60">
+            📍 Predio / Zona Monitoreada
+          </label>
+          <span id="activeParcelAreaBadge" class="text-[11px] font-bold bg-[#B2E32A]/15 text-[#d7e7c8] border border-[#B2E32A]/30 px-2.5 py-0.5 rounded-full">
+            4.5 ha · Papa
+          </span>
+        </div>
+        <select id="parcelSelect" onchange="PrediosClimaModule.handleParcelChange(this.value)"
+                class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-semibold">
+        </select>
+      </div>
+
+      <!-- 1. Tiempo Actual + Pronóstico 3 Días Desplegable -->
+      <section id="weatherHeroSection" class="glass-card-strong rounded-3xl p-5 relative overflow-hidden space-y-4">
+        <div class="absolute -right-10 -bottom-10 w-40 h-40 rounded-full bg-[#B2E32A]/10 blur-2xl pointer-events-none"></div>
+
+        <div class="flex items-center justify-between gap-2 relative z-10">
+          <div>
+            <span class="text-[10.5px] font-bold uppercase tracking-wider text-[#B2E32A] block">🌦️ Tiempo Actual</span>
+            <span id="weatherLocationPill" class="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 text-[11px] font-semibold text-[#e1ede4] px-3 py-1 rounded-full mt-1">
+              📍 Fundo Los Robles · Temuco
+            </span>
+          </div>
+          <div id="wBigIcon" class="text-5xl select-none drop-shadow">⛅</div>
+        </div>
+
+        <div class="relative z-10">
+          <div class="flex items-baseline gap-2.5">
+            <span id="wTemp" class="font-serif-brand text-5xl font-bold tracking-tight text-white">18°</span>
+            <span id="wCondition" class="text-sm font-medium text-[#d7e7c8]">Parcialmente nublado</span>
+          </div>
+          <p class="text-[11px] text-white/60 mt-1">
+            Act: <span id="wLastUpdate" class="text-white/85 font-semibold">En vivo · Ahora</span> · Umbral helada: <span id="lblFrostThresh" class="text-[#B2E32A] font-bold">2</span>°C
+          </p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 pt-3 border-t border-white/10 text-center relative z-10">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-2">
+            <span class="block text-[10px] text-white/60">Lluvia</span>
+            <strong id="wRain" class="text-sm font-bold text-white">20%</strong>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-2">
+            <span class="block text-[10px] text-white/60">Humedad</span>
+            <strong id="wHumidity" class="text-sm font-bold text-white">68%</strong>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-2">
+            <span class="block text-[10px] text-white/60">Viento</span>
+            <strong id="wWind" class="text-sm font-bold text-white">14 km/h</strong>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-2">
+            <span class="block text-[10px] text-white/60">Suelo</span>
+            <strong id="wSoil" class="text-sm font-bold text-[#B2E32A]">Óptimo</strong>
+          </div>
+        </div>
+
+        <div class="relative z-10 pt-1">
+          <button type="button" id="btnToggleForecast" onclick="PrediosClimaModule.toggleForecastPanel()" aria-expanded="false"
+                  class="w-full bg-white/10 hover:bg-white/15 active:scale-[0.99] border border-[#B2E32A]/40 text-[#e1ede4] font-bold text-xs py-2.5 px-4 rounded-2xl flex items-center justify-between transition">
+            <span class="flex items-center gap-2">
+              <span>📅</span>
+              <span id="btnToggleForecastLabel">Ver pronóstico</span>
+            </span>
+            <span id="btnToggleForecastArrow" class="text-[#B2E32A] text-xs">▼</span>
+          </button>
+
+          <div id="forecastCollapsible" style="display:none;" class="mt-3 pt-3 border-t border-white/12 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif-brand text-sm font-bold text-white">Pronóstico Próximos 3 Días</h3>
+              <span class="text-[10px] text-white/55">Temperatura · Lluvia · Viento</span>
+            </div>
+            <div id="forecastContainer" class="space-y-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Alertas y Recomendaciones Climáticas -->
+      <section id="alertsRecommendationsSection" class="glass-card rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif-brand text-lg font-bold text-white">Alertas y recomendaciones</h2>
+            <p class="text-[11px] text-white/60">Avisos preventivos para tus labores en terreno</p>
+          </div>
+          <button type="button" onclick="UI.openModal('modalUmbrales')"
+                  class="text-xs font-semibold text-[#d7e7c8] bg-white/10 hover:bg-white/15 border border-white/15 px-3 py-1.5 rounded-full transition shrink-0">
+            ⚙️ Umbrales
+          </button>
+        </div>
+        <div id="weatherAlertsContainer" class="space-y-2.5"></div>
+      </section>
+
+      <!-- 3. Mis Predios -->
+      <section id="misPrediosSection" class="glass-card-strong rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif-brand text-lg font-bold text-white">🏡 Mis Predios</h2>
+            <p class="text-[11px] text-white/65">Consulta tus terrenos y abre su mapa GPS cuando lo necesites</p>
+          </div>
+          <button type="button" onclick="PrediosClimaModule.openNewModal()"
+                  class="btn-sage-pill text-xs font-bold px-3.5 py-2 rounded-full flex items-center gap-1.5 shrink-0">
+            <span>+</span>
+            <span>Registrar nuevo predio</span>
+          </button>
+        </div>
+        <div id="farmerPrediosList" class="space-y-2.5"></div>
+      </section>
+
+      <!-- 4. Indicaciones y Sugerencias del Agrónomo -->
+      <section id="farmerRecetasSection" class="glass-card rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif-brand text-lg font-bold text-white">📋 Indicaciones del agrónomo</h2>
+            <p class="text-[11px] text-white/60">Recomendaciones, tareas y dosis asignadas a tus cultivos</p>
+          </div>
+          <span id="farmerRecetasBadge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30 shrink-0">
+            1 Pendiente
+          </span>
+        </div>
+        <div id="farmerRecetasList" class="space-y-2.5"></div>
+
+        <div id="farmerLaborSuggestionsBox" class="pt-3 border-t border-white/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-[#B2E32A]">💬 Sugerencias sobre tus labores diarias</h3>
+            <button type="button" onclick="AuthModule.switchTab('bitacora')" class="text-[10.5px] font-semibold text-white/75 underline">
+              Ver en Bitácora →
+            </button>
+          </div>
+          <div id="farmerLaborSuggestionsList" class="space-y-2"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ======================================================================
+         VISTA 2: BITÁCORA DE CAMPO (OFFLINE-FIRST)
+         ====================================================================== -->
+    <main id="view-bitacora" class="tab-view px-4 pt-3 space-y-4">
+
+      <section class="glass-card-strong rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-serif-brand text-lg font-bold text-white">Registrar Labor Diaria</h2>
+            <p class="text-[11px] text-white/65">Guarda al instante con o sin señal de Internet</p>
+          </div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#B2E32A]/15 text-[#B2E32A] border border-[#B2E32A]/30">
+            RF-04 · Offline
+          </span>
+        </div>
+
+        <form onsubmit="BitacoraModule.register(event)" class="space-y-3">
+          <div>
+            <label for="laborPredioInput" class="block text-xs font-semibold text-white/75 mb-1">Predio / Cuartel *</label>
+            <input type="text" id="laborPredioInput" readonly
+                   class="glass-input w-full rounded-xl px-3.5 py-2 text-xs font-semibold text-[#d7e7c8]">
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="laborTipoSelect" class="block text-xs font-semibold text-white/75 mb-1">Tipo de Labor *</label>
+              <select id="laborTipoSelect" class="glass-input w-full rounded-xl px-3 py-2.5 text-xs font-medium">
+                <option value="Siembra">🌱 Siembra</option>
+                <option value="Fertilización" selected>🧪 Fertilización</option>
+                <option value="Riego">💧 Riego</option>
+                <option value="Control Fitosanitario">🛡️ Control Fitosanitario</option>
+                <option value="Cosecha">🌾 Cosecha</option>
+              </select>
+            </div>
+            <div>
+              <label for="laborInsumoSelect" class="block text-xs font-semibold text-white/75 mb-1">Insumo Bodega (Opcional)</label>
+              <select id="laborInsumoSelect" class="glass-input w-full rounded-xl px-3 py-2.5 text-xs font-medium">
+                <option value="">Sin insumo asociado</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label for="laborQtyInput" class="block text-xs font-semibold text-white/75 mb-1">Cantidad</label>
+              <input type="number" id="laborQtyInput" min="0" step="0.1" placeholder="Ej: 45"
+                     class="glass-input w-full rounded-xl px-3 py-2 text-xs">
+            </div>
+            <div class="col-span-2">
+              <label for="laborObsInput" class="block text-xs font-semibold text-white/75 mb-1">Observaciones en terreno</label>
+              <input type="text" id="laborObsInput" placeholder="Ej: Aplicación matinal sin viento"
+                     class="glass-input w-full rounded-xl px-3 py-2 text-xs">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-sage-pill w-full font-bold text-sm py-3 rounded-full flex items-center justify-center gap-2">
+            <span>Guardar Labor en Bitácora</span>
+            <span>✓</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Cola Unificada de Sincronización Offline -->
+      <section class="glass-card rounded-3xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-serif-brand text-base font-bold text-white">📡 Cola de Sincronización</h3>
+            <p class="text-[11px] text-white/60">Registros locales pendientes de envío a SQL Server</p>
+          </div>
+          <button type="button" onclick="SyncEngine.syncAll()"
+                  class="text-[11px] font-bold bg-white/10 hover:bg-white/15 border border-white/15 text-[#B2E32A] px-3 py-1 rounded-full">
+            🔄 Reintentar Sync
+          </button>
+        </div>
+        <div id="syncQueueList" class="space-y-2"></div>
+      </section>
+
+      <!-- Historial de Labores -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif-brand text-base font-bold text-white">Historial de Actividades</h3>
+          <span id="laboresTotalBadge" class="text-[11px] font-semibold text-white/60">0 registros</span>
+        </div>
+        <div id="laboresList" class="space-y-2.5"></div>
+      </section>
+
+    </main>
+
+    <!-- ======================================================================
+         VISTA 3: BODEGA DE INSUMOS (CRUD COMPLETO RF-07 + TRAZABILIDAD)
+         ====================================================================== -->
+    <main id="view-bodega" class="tab-view px-4 pt-3 space-y-4">
+
+      <section class="glass-card-strong rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif-brand text-lg font-bold text-white">Bodega e Inventario</h2>
+            <p class="text-[11px] text-white/65">Control de stock, vencimientos y NPK (RF-07)</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="UI.openModal('modalMovimientoBodega')"
+                    class="text-[11px] font-bold bg-white/10 hover:bg-white/15 border border-white/15 text-white px-2.5 py-1.5 rounded-full">
+              ⇄ Mov.
+            </button>
+            <button type="button" onclick="BodegaModule.openNewModal()"
+                    class="btn-sage-pill text-[11px] font-bold px-3 py-1.5 rounded-full">
+              + Insumo
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <input type="text" id="bodegaSearchInput" oninput="BodegaModule.render()" placeholder="🔍 Buscar insumo o categoría..."
+                 class="glass-input w-full rounded-xl px-3.5 py-2 text-xs">
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            <button type="button" onclick="BodegaModule.setFilter('ALL')" data-bfilter="ALL"
+                    class="bodega-filter-btn text-[10.5px] font-bold px-3 py-1 rounded-full bg-[#B2E32A] text-[#0d1f12]">
+              Todos
+            </button>
+            <button type="button" onclick="BodegaModule.setFilter('LOW')" data-bfilter="LOW"
+                    class="bodega-filter-btn text-[10.5px] font-semibold px-3 py-1 rounded-full bg-white/10 text-white/75">
+              ⚠️ Stock bajo
+            </button>
+            <button type="button" onclick="BodegaModule.setFilter('EXP')" data-bfilter="EXP"
+                    class="bodega-filter-btn text-[10.5px] font-semibold px-3 py-1 rounded-full bg-white/10 text-white/75">
+              ⏳ Por vencer
+            </button>
+            <button type="button" onclick="BodegaModule.setFilter('INACTIVE')" data-bfilter="INACTIVE"
+                    class="bodega-filter-btn text-[10.5px] font-semibold px-3 py-1 rounded-full bg-white/10 text-white/75">
+              🚫 Inactivos
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="insumosList" class="space-y-2.5"></section>
+
+      <section class="glass-card rounded-3xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif-brand text-base font-bold text-white">Trazabilidad de Movimientos</h3>
+          <span class="text-[10.5px] text-white/60">Entradas / Salidas</span>
+        </div>
+        <div id="movimientosList" class="divide-y divide-white/10"></div>
+      </section>
+
+    </main>
+
+    <!-- ======================================================================
+         VISTA 4: CALCULADORA DE DOSIS NPK Y POR CULTIVO (RF-03)
+         ====================================================================== -->
+    <main id="view-dosis" class="tab-view px-4 pt-3 space-y-4">
+
+      <section class="glass-card-strong rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-serif-brand text-lg font-bold text-white">Calculadora Fertilización</h2>
+            <p class="text-[11px] text-white/65">Dosificación agronómica NPK y por cultivo</p>
+          </div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/35">
+            RF-03
+          </span>
+        </div>
+
+        <!-- Selector de Modalidad -->
+        <div class="grid grid-cols-2 gap-1.5 bg-white/5 border border-white/10 p-1 rounded-2xl">
+          <button type="button" onclick="CalculadoraModule.setMode('NPK')" data-calc-mode="NPK"
+                  class="calc-mode-btn text-xs font-bold py-2 px-3 rounded-xl bg-[#B2E32A] text-[#0d1f12] transition">
+            🧪 Cálculo NPK
+          </button>
+          <button type="button" onclick="CalculadoraModule.setMode('CULTIVO')" data-calc-mode="CULTIVO"
+                  class="calc-mode-btn text-xs font-semibold py-2 px-3 rounded-xl text-white/75 hover:bg-white/10 transition">
+            🌱 Dosis por cultivo
+          </button>
+        </div>
+
+        <form onsubmit="CalculadoraModule.calculate(event)" class="space-y-3">
+          <!-- Panel opcional: Selección de Cultivo Configurable -->
+          <div id="calcCropPanel" style="display:none;" class="bg-white/5 border border-white/12 rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="npkCultivoSelect" class="text-[11px] font-bold text-[#B2E32A]">Cultivo de Referencia (Configurable)</label>
+              <span id="cropPhenologyBadge" class="text-[10px] text-white/65">Siembra / Cobertura</span>
+            </div>
+            <select id="npkCultivoSelect" onchange="CalculadoraModule.handleCropChange(this.value)"
+                    class="glass-input w-full rounded-xl px-3 py-2 text-xs font-medium">
+            </select>
+            <p id="cropNotesDisplay" class="text-[10.5px] text-white/70 leading-snug"></p>
+          </div>
+
+          <div>
+            <label for="npkInsumoSelect" class="block text-xs font-semibold text-white/75 mb-1">Fertilizante en Bodega *</label>
+            <select id="npkInsumoSelect" onchange="CalculadoraModule.handleInsumoChange(this.value)"
+                    class="glass-input w-full rounded-xl px-3 py-2.5 text-xs font-medium">
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="npkHectareas" class="block text-xs font-semibold text-white/75 mb-1">Superficie (ha) *</label>
+              <input type="number" id="npkHectareas" step="0.01" min="0.01" required value="2"
+                     class="glass-input w-full rounded-xl px-3 py-2 text-sm font-semibold">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-white/75 mb-1">Unidad Área</label>
+              <input type="text" value="Hectáreas (ha)" readonly
+                     class="glass-input w-full rounded-xl px-3 py-2 text-xs font-semibold text-[#d7e7c8]">
+            </div>
+          </div>
+
+          <!-- Requerimientos Nutricionales en kg/ha -->
+          <div>
+            <span class="block text-[11px] font-semibold text-white/75 mb-1.5">Requerimiento Nutricional Objetivo (kg/ha)</span>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label for="npkReqN" class="block text-[10.5px] text-white/65 mb-1">Nitrógeno (N)</label>
+                <input type="number" id="npkReqN" min="0" step="0.5" value="100"
+                       class="glass-input w-full rounded-xl px-3 py-2 text-xs text-center font-bold">
+              </div>
+              <div>
+                <label for="npkReqP" class="block text-[10.5px] text-white/65 mb-1">Fósforo (P)</label>
+                <input type="number" id="npkReqP" min="0" step="0.5" value="0"
+                       class="glass-input w-full rounded-xl px-3 py-2 text-xs text-center font-bold">
+              </div>
+              <div>
+                <label for="npkReqK" class="block text-[10.5px] text-white/65 mb-1">Potasio (K)</label>
+                <input type="number" id="npkReqK" min="0" step="0.5" value="0"
+                       class="glass-input w-full rounded-xl px-3 py-2 text-xs text-center font-bold">
+              </div>
+            </div>
+          </div>
+
+          <!-- Composición del Fertilizante (%) -->
+          <div>
+            <span class="block text-[11px] font-semibold text-white/75 mb-1.5">Composición del Fertilizante (%)</span>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label for="npkPctN" class="block text-[10.5px] text-white/65 mb-1">% N</label>
+                <input type="number" id="npkPctN" min="0" max="100" step="0.1" value="46"
+                       class="glass-input w-full rounded-xl px-3 py-2 text-xs text-center font-bold">
+              </div>
+              <div>
+                <label for="npkPctP" class="block text-[10.5px] text-white/65 mb-1">% P</label>
+                <input type="number" id="npkPctP" min="0" max="100" step="0.1" value="0"
+                       class="glass-input w-full rounded-xl px-3 py-2 text-xs text-center font-bold">
+              </div>
+              <div>
+                <label for="npkPctK" class="block text-[10.5px] text-white/65 mb-1">% K</label>
+                <input type="number" id="npkPctK" min="0" max="100" step="0.1" value="0"
+                       class="glass-input w-full rounded-xl px-3 py-2 text-xs text-center font-bold">
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <button type="button" onclick="CalculadoraModule.reset()"
+                    class="bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs py-3 rounded-full transition">
+              🔄 Reiniciar
+            </button>
+            <button type="submit" class="col-span-2 btn-sage-pill font-bold text-sm py-3 rounded-full">
+              Calcular Dosis
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Tarjeta de Resultados Validados -->
+      <section id="npkResultCard" style="display:none;" class="glass-card rounded-3xl p-4 space-y-3 border-[#B2E32A]/40">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-[#B2E32A] uppercase tracking-wider">Resultado Validado</span>
+          <span id="npkStockCheckBadge" class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full"></span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+            <span class="block text-[10.5px] text-white/60">Fertilizante Estimado</span>
+            <strong id="npkTotalProducto" class="font-serif-brand text-2xl font-bold text-white">0 kg</strong>
+            <span id="npkCalcBasis" class="block text-[10px] text-[#d7e7c8] mt-0.5">Base: Nitrógeno (N)</span>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+            <span class="block text-[10.5px] text-white/60">Aporte Total en Área</span>
+            <strong id="npkAporteEfectivo" class="text-xs font-bold text-[#d7e7c8] block mt-1">0 N · 0 P · 0 K</strong>
+            <span id="npkAreaSummary" class="block text-[10px] text-white/60 mt-1">Área: 0 ha</span>
+          </div>
+        </div>
+
+        <div id="npkMultiNutrientAlert" style="display:none;"
+             class="bg-amber-500/15 border border-amber-400/35 rounded-2xl p-2.5 text-[11px] text-amber-200 leading-relaxed">
+        </div>
+
+        <button type="button" onclick="CalculadoraModule.sendToBitacora()"
+                class="w-full bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs py-2.5 rounded-full transition">
+          📋 Enviar Cálculo a Bitácora de Campo
+        </button>
+      </section>
+
+    </main>
+
+    <!-- ======================================================================
+         VISTA 5: MÓDULO AGRÓNOMO (SUPERVISIÓN, AUDITORÍAS Y SEGUIMIENTOS)
+         ====================================================================== -->
+    <main id="view-agronomo" class="tab-view px-4 pt-3 space-y-4">
+
+      <section class="glass-card-strong rounded-3xl p-4 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-[#B2E32A]/20 border border-[#B2E32A]/40 flex items-center justify-center text-2xl shrink-0">
+              👨‍🌾
+            </div>
+            <div>
+              <h2 id="agroProfileName" class="font-serif-brand text-base font-bold text-white">Ing. Duane Fuentes</h2>
+              <p id="agroProfileSpec" class="text-[11px] text-[#d7e7c8]">Cultivos Anuales y Fertilización</p>
+              <p class="text-[10.5px] text-white/60 mt-0.5">
+                📍 <span id="agroProfileZone">Temuco · Labranza</span> · Reg: <span id="agroProfileReg" class="font-semibold text-white/80">SAG-ARA-2048</span>
+              </p>
+            </div>
+          </div>
+          <button type="button" onclick="AgronomoModule.openEditProfileModal()"
+                  class="text-[11px] font-bold bg-white/10 hover:bg-white/15 border border-white/15 text-white px-2.5 py-1 rounded-full shrink-0">
+            ✏️ Editar
+          </button>
+        </div>
+
+        <div id="agronomoAuditList" class="grid grid-cols-3 gap-2 text-center pt-1"></div>
+      </section>
+
+      <!-- Sub-navegación del Panel Técnico -->
+      <div class="grid grid-cols-4 gap-1.5 bg-white/5 border border-white/10 p-1.5 rounded-2xl">
+        <button type="button" onclick="AgronomoModule.setSubTab('auditorias')" data-agro-sub="auditorias"
+                class="agro-sub-btn text-[10.5px] font-bold py-2 px-1.5 rounded-xl bg-[#B2E32A] text-[#0d1f12] transition">
+          🔍 Auditorías
+        </button>
+        <button type="button" onclick="AgronomoModule.setSubTab('seguimientos')" data-agro-sub="seguimientos"
+                class="agro-sub-btn text-[10.5px] font-semibold py-2 px-1.5 rounded-xl text-white/75 hover:bg-white/10 transition">
+          📈 Seguim.
+        </button>
+        <button type="button" onclick="AgronomoModule.setSubTab('sugerencias')" data-agro-sub="sugerencias"
+                class="agro-sub-btn text-[10.5px] font-semibold py-2 px-1.5 rounded-xl text-white/75 hover:bg-white/10 transition">
+          💬 Labores
+        </button>
+        <button type="button" onclick="AgronomoModule.setSubTab('predios')" data-agro-sub="predios"
+                class="agro-sub-btn text-[10.5px] font-semibold py-2 px-1.5 rounded-xl text-white/75 hover:bg-white/10 transition">
+          🗺️ Predios
+        </button>
+      </div>
+
+      <!-- SUB-VISTA A: AUDITORÍAS -->
+      <section id="agroPanel-auditorias" class="agro-sub-panel space-y-3">
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-serif-brand text-base font-bold text-white">🔍 Auditorías Técnicas</h3>
+              <p class="text-[11px] text-white/60">Revisión y control de predios y labores registradas</p>
+            </div>
+            <button type="button" onclick="AgronomoModule.openNewAuditoriaModal()"
+                    class="btn-sage-pill text-[11px] font-bold px-3 py-1.5 rounded-full shrink-0">
+              + Auditoría
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            <button type="button" onclick="AgronomoModule.setAuditoriaFilter('ALL')" data-audfilter="ALL"
+                    class="aud-filter-btn text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#B2E32A] text-[#0d1f12]">
+              Todas
+            </button>
+            <button type="button" onclick="AgronomoModule.setAuditoriaFilter('EN_REVISION')" data-audfilter="EN_REVISION"
+                    class="aud-filter-btn text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/10 text-white/75">
+              ⏳ En Revisión
+            </button>
+            <button type="button" onclick="AgronomoModule.setAuditoriaFilter('APROBADA')" data-audfilter="APROBADA"
+                    class="aud-filter-btn text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/10 text-white/75">
+              ✅ Aprobadas
+            </button>
+            <button type="button" onclick="AgronomoModule.setAuditoriaFilter('OBSERVADA')" data-audfilter="OBSERVADA"
+                    class="aud-filter-btn text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/10 text-white/75">
+              ⚠️ Observadas
+            </button>
+          </div>
+
+          <div id="agronomoAuditoriasContainer" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- SUB-VISTA B: SEGUIMIENTOS -->
+      <section id="agroPanel-seguimientos" style="display:none;" class="agro-sub-panel space-y-3">
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-serif-brand text-base font-bold text-white">📈 Seguimientos en Terreno</h3>
+              <p class="text-[11px] text-white/60">Control periódico por predio, cultivo y actividad</p>
+            </div>
+            <button type="button" onclick="AgronomoModule.openNewSeguimientoModal()"
+                    class="btn-sage-pill text-[11px] font-bold px-3 py-1.5 rounded-full shrink-0">
+              + Seguimiento
+            </button>
+          </div>
+
+          <select id="seguimientoPredioFilter" onchange="AgronomoModule.renderSeguimientos()"
+                  class="glass-input w-full rounded-xl px-3 py-2 text-xs font-medium">
+            <option value="ALL">Todos los predios monitoreados</option>
+          </select>
+
+          <div id="agronomoSeguimientosContainer" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- SUB-VISTA C: SUGERENCIAS SOBRE LABORES -->
+      <section id="agroPanel-sugerencias" style="display:none;" class="agro-sub-panel space-y-3">
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-serif-brand text-base font-bold text-white">💬 Sugerencias sobre Labores</h3>
+              <p class="text-[11px] text-white/60">Revisa las actividades diarias y envía recomendaciones al agricultor</p>
+            </div>
+            <span id="agroPendingSugBadge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30 shrink-0">
+              0 Sin revisar
+            </span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="AgronomoModule.setSugFilter('ALL')" data-sugfilter="ALL"
+                    class="sug-filter-btn text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#B2E32A] text-[#0d1f12]">
+              Todas las labores
+            </button>
+            <button type="button" onclick="AgronomoModule.setSugFilter('WITHOUT')" data-sugfilter="WITHOUT"
+                    class="sug-filter-btn text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/10 text-white/75">
+              ⏳ Sin sugerencia
+            </button>
+            <button type="button" onclick="AgronomoModule.setSugFilter('WITH')" data-sugfilter="WITH"
+                    class="sug-filter-btn text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/10 text-white/75">
+              ✓ Con sugerencia
+            </button>
+          </div>
+
+          <div id="agronomoLaboresSugerenciasList" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- SUB-VISTA D: PREDIOS Y RECETAS -->
+      <section id="agroPanel-predios" style="display:none;" class="agro-sub-panel space-y-3">
+        <div class="glass-card rounded-3xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-serif-brand text-base font-bold text-white">🗺️ Gestión de Predios (RF-02)</h3>
+              <p class="text-[11px] text-white/60">Crear, editar o eliminar cuarteles asignados</p>
+            </div>
+            <button type="button" onclick="PrediosClimaModule.openNewModal()"
+                    class="btn-sage-pill text-[11px] font-bold px-3 py-1 rounded-full">
+              + Parcela
+            </button>
+          </div>
+          <div id="agronomoParcelasList" class="space-y-2"></div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-serif-brand text-base font-bold text-white">📋 Recetas Agronómicas (RF-03)</h3>
+              <p class="text-[11px] text-white/60">Prescripciones y control de ejecución</p>
+            </div>
+            <button type="button" onclick="UI.openModal('modalNuevaReceta')"
+                    class="btn-sage-pill text-[11px] font-bold px-3 py-1 rounded-full">
+              + Receta
+            </button>
+          </div>
+          <div id="agronomoRecetasList" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- HISTORIAL CONSOLIDADO DE TRAZABILIDAD -->
+      <section class="glass-card rounded-3xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="font-serif-brand text-base font-bold text-white">📜 Historial de Trazabilidad</h3>
+            <p class="text-[11px] text-white/60">Registro cronológico de auditorías, seguimientos y sugerencias</p>
+          </div>
+          <select id="trazabilidadTipoFilter" onchange="AgronomoModule.renderTrazabilidad()"
+                  class="glass-input rounded-xl px-2.5 py-1 text-[10.5px] font-semibold">
+            <option value="ALL">Todos</option>
+            <option value="AUDITORÍA">Auditorías</option>
+            <option value="SEGUIMIENTO">Seguimientos</option>
+            <option value="SUGERENCIA">Sugerencias</option>
+          </select>
+        </div>
+        <div id="agronomoTrazabilidadList" class="space-y-2 max-h-60 overflow-y-auto pr-0.5"></div>
+      </section>
+
+    </main>
+
+    <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA -->
+    <nav id="bottomNav" class="app-fixed-nav py-2.5 px-1" style="padding-bottom: max(0.7rem, env(safe-area-inset-bottom));">
+    </nav>
+
+    <!-- ======================================================================
+         4. MODALES DE GESTIÓN Y OPERACIÓN
+         ====================================================================== -->
+
+    <!-- Modal Registrar / Editar Predio con GPS -->
+    <div id="modalNuevaParcela" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+      <div class="glass-card-strong rounded-3xl w-full max-w-sm p-5 space-y-3 max-h-[92vh] overflow-y-auto">
+        <div class="flex justify-between items-center">
+          <h3 id="modalParcelaTitle" class="font-serif-brand text-lg font-bold text-white">+ Registrar nuevo predio</h3>
+          <button type="button" onclick="UI.closeModal('modalNuevaParcela')" class="text-white/60 hover:text-white font-bold text-lg px-1">✕</button>
+        </div>
+        <form onsubmit="PrediosClimaModule.saveParcel(event)" class="space-y-3">
+          <input type="hidden" id="editParcelId" value="">
+          <div>
+            <label for="newParcelName" class="block text-xs font-semibold text-white/75 mb-1">Nombre del predio *</label>
+            <input type="text" id="newParcelName" required placeholder="Ej: Parcela Los Aromos - Sector Norte"
+                   class="glass-input w-full rounded-xl px-3 py-2.5 text-sm">
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="newParcelArea" class="block text-xs font-semibold text-white/75 mb-1">Superficie aprox. (ha) *</label>
+              <input type="number" id="newParcelArea" step="0.1" min="0.1" required value="3.0"
+                     class="glass-input w-full rounded-xl px-3 py-2.5 text-sm">
+            </div>
+            <div>
+              <label for="newParcelCrop" class="block text-xs font-semibold text-white/75 mb-1">Tipo de cultivo *</label>
+              <input type="text" id="newParcelCrop" required placeholder="Ej: Papa, Trigo, Avena"
+                     class="glass-input w-full rounded-xl px-3 py-2.5 text-sm">
+            </div>
+          </div>
+          <div>
+            <label for="newParcelComuna" class="block text-xs font-semibold text-white/75 mb-1">Sector / Comuna (Clima local)</label>
+            <select id="newParcelComuna" class="glass-input w-full rounded-xl px-3 py-2 text-xs font-medium">
+              <option value="Temuco">Temuco</option>
+              <option value="Labranza">Labranza</option>
+              <option value="Boyeco">Boyeco</option>
+              <option value="Vilcún">Vilcún</option>
+            </select>
+          </div>
+          <div>
+            <label for="newParcelObs" class="block text-xs font-semibold text-white/75 mb-1">Observaciones</label>
+            <textarea id="newParcelObs" rows="2" placeholder="Ej: Suelo húmedo, acceso por camino vecinal, cercano a canal"
+                      class="glass-input w-full rounded-xl px-3 py-2 text-xs resize-none"></textarea>
+          </div>
+
+          <div class="bg-white/5 border border-white/12 rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-white flex items-center gap-1.5">
+                <span>🛰️</span>
+                <span>Ubicación GPS</span>
+              </span>
+              <span class="text-[10px] font-semibold text-[#d7e7c8]">Operativo sin red</span>
+            </div>
+
+            <button type="button" id="btnGetCurrentGps" onclick="PrediosClimaModule.captureGps()"
+                    class="w-full bg-white/12 hover:bg-white/18 active:scale-[0.99] border border-[#B2E32A]/45 text-[#d7e7c8] font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 transition">
+              <span>📍</span>
+              <span>Obtener ubicación actual</span>
+            </button>
+
+            <p id="gpsStatusText" class="text-[11px] text-white/65 leading-snug">
+              Toca el botón para capturar las coordenadas del predio con el GPS de tu dispositivo.
+            </p>
+
+            <div id="gpsFallbackAction" style="display:none;" class="pt-0.5">
+              <button type="button" onclick="PrediosClimaModule.useReferenceGps()"
+                      class="w-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-200 text-[11px] font-bold py-2 px-3 rounded-xl transition">
+                📌 Capturar punto GPS de referencia en la zona
+              </button>
+            </div>
+
+            <div id="formGpsPreviewWrapper" style="display:none;" class="space-y-2 pt-1">
+              <div class="grid grid-cols-3 gap-1.5 text-center bg-black/30 border border-white/10 rounded-xl p-2">
+                <div>
+                  <span class="block text-[9.5px] text-white/55">Latitud</span>
+                  <strong id="previewLatVal" class="text-[11px] font-bold text-[#B2E32A]">-</strong>
+                </div>
+                <div>
+                  <span class="block text-[9.5px] text-white/55">Longitud</span>
+                  <strong id="previewLngVal" class="text-[11px] font-bold text-[#B2E32A]">-</strong>
+                </div>
+                <div>
+                  <span class="block text-[9.5px] text-white/55">Registro</span>
+                  <strong id="previewDateVal" class="text-[10px] font-semibold text-white/90">-</strong>
+                </div>
+              </div>
+              <div id="formGpsPreviewMap" class="gps-map-box h-[165px]"></div>
+            </div>
+          </div>
+
+          <button id="modalParcelaSubmitBtn" type="submit" class="btn-sage-pill w-full font-bold text-sm py-3 rounded-full">
+            Guardar Predio
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Ver Ubicación de Predio en Mapa -->
+    <div id="modalVerUbicacion" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+      <div class="glass-card-strong rounded-3xl w-full max-w-sm p-5 space-y-3 max-h-[92vh] overflow-y-auto">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#B2E32A]">📍 Ubicación del Predio</span>
+            <h3 id="viewLocTitle" class="font-serif-brand text-lg font-bold text-white leading-tight mt-0.5">Fundo Los Robles</h3>
+          </div>
+          <button type="button" onclick="UI.closeModal('modalVerUbicacion')" class="text-white/60 hover:text-white font-bold text-lg px-1">✕</button>
+        </div>
+
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3 space-y-1.5 text-xs">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span id="viewLocOwner" class="text-[11px] text-white/75">🚜 Agricultor: José González</span>
+            <span id="viewLocSyncBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full">✓ Sincronizado</span>
+          </div>
+          <p id="viewLocBasics" class="text-[#d7e7c8] font-semibold">🌱 Papa · 📐 4.5 ha · Temuco</p>
+          <p id="viewLocObs" class="text-[11px] text-white/70">Sin observaciones registradas.</p>
+        </div>
+
+        <div id="viewLocMapWrapper" class="space-y-2.5">
+          <div id="viewGpsMapContainer" class="gps-map-box h-[235px]"></div>
+
+          <div class="grid grid-cols-3 gap-1.5 text-center bg-white/5 border border-white/10 rounded-2xl p-2.5">
+            <div>
+              <span class="block text-[10px] text-white/55">Latitud</span>
+              <strong id="viewLocLat" class="text-xs font-bold text-[#B2E32A]">-</strong>
+            </div>
+            <div>
+              <span class="block text-[10px] text-white/55">Longitud</span>
+              <strong id="viewLocLng" class="text-xs font-bold text-[#B2E32A]">-</strong>
+            </div>
+            <div>
+              <span class="block text-[10px] text-white/55">Fecha registro</span>
+              <strong id="viewLocDate" class="text-[10.5px] font-semibold text-white/90">-</strong>
+            </div>
+          </div>
+        </div>
+
+        <div id="viewLocEmptyGps" style="display:none;" class="bg-amber-500/15 border border-amber-400/30 rounded-2xl p-4 text-center space-y-2.5">
+          <p class="text-xs text-amber-200 font-semibold">Este predio aún no tiene coordenadas GPS registradas.</p>
+          <button type="button" id="btnCaptureMissingGps" class="btn-sage-pill text-xs font-bold px-4 py-2 rounded-full">
+            📍 Registrar ubicación GPS ahora
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" onclick="PrediosClimaModule.editFromLocationModal()"
+                  class="flex-1 bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs py-2.5 rounded-full transition">
+            ✏️ Editar predio / GPS
+          </button>
+          <button type="button" onclick="UI.closeModal('modalVerUbicacion')"
+                  class="btn-sage-pill flex-1 font-bold text-xs py-2.5 rounded-full">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Confirmar Eliminación de Parcela -->
+    <div id="modalEliminarParcela" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+      <div class="glass-card-strong rounded-3xl w-full max-w-sm p-5 space-y-4">
+        <div class="flex justify-between items-center">
+          <h3 class="font-serif-brand text-lg font-bold text-red-300">🗑️ Eliminar Parcela</h3>
+          <button type="button" onclick="UI.closeModal('modalEliminarParcela')" class="text-white/60 font-bold text-lg">✕</button>
+        </div>
+        <p class="text-xs text-white/80 leading-relaxed">
+          ¿Confirmas que deseas eliminar la parcela <strong id="delParcelName" class="text-white"></strong> del catálogo (RF-02)?
+        </p>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="UI.closeModal('modalEliminarParcela')"
+                  class="bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-xs py-2.5 rounded-full">
+            Cancelar
+          </button>
+          <button type="button" onclick="PrediosClimaModule.confirmDelete()"
+                  class="bg-red-500/80 hover:bg-red-500 text-white font-bold text-xs py-2.5 rounded-full">
+            Sí, Eliminar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Nuevo / Editar Insumo (RF-07) -->
+    <div id="modalNuevoInsumo" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+      <div class="glass-card-strong rounded-3xl w-full max-w-sm p-5 space-y-3 max-h-[90vh] overflow-y-auto">
+        <div class="flex justify-between items-center">
+          <h3 id="modalInsumoTitle" class="font-serif-brand text-lg font-bold text-white">+ Registrar Insumo</h3>
+          <button type="button" onclick="UI.closeModal('modalNuevoInsumo')" class="text-white/60 font-bold text-lg">✕</button>
+        </div>
+        <form onsubmit="BodegaModule.saveInsumo(event)" class="space-y-3">
+          <input type="hidden" id="editInsId" value="">
+          <div>
+            <label for="newInsName" class="block text-xs font-semibold text-white/75 mb-1">Nombre del Producto *</label>
+            <input type="text" id="newInsName" required placeholder="Ej: Salitre Potásico"
+                   class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="newInsCat" class="block text-xs font-semibold text-white/75 mb-1">Categoría *</label>
+              <select id="newInsCat" class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+                <option value="Fertilizantes">Fertilizantes</option>
+                <option value="Semillas">Semillas</option>
+                <option value="Fitosanitarios">Fitosanitarios</option>
+                <option value="Herbicidas">Herbicidas</option>
+                <option value="Fungicidas">Fungicidas</option>
+                <option value="Insecticidas">Insecticidas</option>
+                <option value="Otros">Otros insumos</option>
+              </select>
+            </div>
+            <div>
+              <label for="newInsExpiry" class="block text-xs font-semibold text-white/75 mb-1">Vencimiento (Opcional)</label>
+              <input type="date" id="newInsExpiry" class="glass-input w-full rounded-xl px-3 py-2 text-xs">
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label for="newInsStock" class="block text-xs font-semibold text-white/75 mb-1">Stock</label>
+              <input type="number" id="newInsStock" min="0" step="0.5" required value="100"
+                     class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+            </div>
+            <div>
+              <label for="newInsMin" class="block text-xs font-semibold text-white/75 mb-1">Mínimo</label>
+              <input type="number" id="newInsMin" min="0" step="0.5" required value="25"
+                     class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+            </div>
+            <div>
+              <label for="newInsUnit" class="block text-xs font-semibold text-white/75 mb-1">Unidad</label>
+              <select id="newInsUnit" class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+                <option value="kg">kg</option>
+                <option value="L">L</option>
+                <option value="sacos">sacos</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label for="newInsN" class="block text-xs font-semibold text-white/75 mb-1">% N</label>
+              <input type="number" id="newInsN" min="0" max="100" step="0.1" value="15"
+                     class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+            </div>
+            <div>
+              <label for="newInsP" class="block text-xs font-semibold text-white/75 mb-1">% P</label>
+              <input type="number" id="newInsP" min="0" max="100" step="0.1" value="0"
+                     class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+            </div>
+            <div>
+              <label for="newInsK" class="block text-xs font-semibold text-white/75 mb-1">% K</label>
+              <input type="number" id="newInsK" min="0" max="100" step="0.1" value="14"
+                     class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+            </div>
+          </div>
+          <button id="modalInsumoSubmitBtn" type="submit" class="btn-sage-pill w-full font-bold text-sm py-3 rounded-full">
+            Agregar a Bodega
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Confirmar Eliminación de Insumo -->
+    <div id="modalEliminarInsumo" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+      <div class="glass-card-strong rounded-3xl w-full max-w-sm p-5 space-y-4">
+        <div class="flex justify-between items-center">
+          <h3 class="font-serif-brand text-lg font-bold text-red-300">🗑️ Eliminar Insumo</h3>
+          <button type="button" onclick="UI.closeModal('modalEliminarInsumo')" class="text-white/60 font-bold text-lg">✕</button>
+        </div>
+        <p class="text-xs text-white/80 leading-relaxed">
+          ¿Confirmas que deseas eliminar <strong id="delInsumoName" class="text-white"></strong> de la Bodega (RF-07)? Si solo quieres ocultarlo manteniendo trazabilidad, usa <strong>Desactivar</strong>.
+        </p>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="UI.closeModal('modalEliminarInsumo')"
+                  class="bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-xs py-2.5 rounded-full">
+            Cancelar
+          </button>
+          <button type="button" onclick="BodegaModule.confirmDelete()"
+                  class="bg-red-500/80 hover:bg-red-500 text-white font-bold text-xs py-2.5 rounded-full">
+            Sí, Eliminar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Movimiento Detallado de Bodega -->
+    <div id="modalMovimientoBodega" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+      <div class="glass-card-strong rounded-3xl w-full max-w-sm p-5 space-y-3">
+        <div class="flex justify-between items-center">
+          <h3 class="font-serif-brand text-lg font-bold text-white">⇄ Movimiento de Inventario</h3>
+          <button type="button" onclick="UI.closeModal('modalMovimientoBodega')" class="text-white/60 font-bold text-lg">✕</button>
+        </div>
+        <form onsubmit="BodegaModule.registerManualMovement(event)" class="space-y-3">
+          <div>
+            <label for="movInsumoSelect" class="block text-xs font-semibold text-white/75 mb-1">Insumo *</label>
+            <select id="movInsumoSelect" required class="glass-input w-full rounded-xl px-3 py-2 text-sm"></select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="movTipoSelect" class="block text-xs font-semibold text-white/75 mb-1">Tipo *</label>
+              <select id="movTipoSelect" class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+                <option value="Entrada">➕ Entrada (Compra)</option>
+                <option value="Salida">➖ Salida (Consumo)</option>
+                <option value="Ajuste">⚖️ Ajuste Inventario</option>
+              </select>
+            </div>
+            <div>
+              <label for="movCantidadInput" class="block text-xs font-semibold text-white/75 mb-1">Cantidad *</label>
+              <input type="number" id="movCantidadInput" min="0.1" step="0.1" required placeholder="Ej: 25"
+                     class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+            </div>
+          </div>
+          <div>
+            <label for="movMotivoInput" class="block text-xs font-semibold text-white/75 mb-1">Motivo / Parcela Asociada *</label>
+            <input type="text" id="movMotivoInput" required placeholder="Ej: Compra factura #412 / Cuartel Papa"
+                   class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+          </div>
+          <button type="submit" class="btn-sage-pill w-full font-bold text-sm py-3 rounded-full">
+            Registrar Movimiento
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Nueva Receta Agronómica (RF-03) -->
+    <div id="modalNuevaReceta" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+      <div class="glass-card-strong rounded-3xl w-full max-w-sm p-5 space-y-3">
+        <div class="flex justify-between items-center">
+          <h3 class="font-serif-brand text-lg font-bold text-white">+ Emitir Receta (RF-03)</h3>
+          <button type="button" onclick="UI.closeModal('modalNuevaReceta')" class="text-white/60 font-bold text-lg">✕</button>
+        </div>
+        <form onsubmit="AgronomoModule.createReceta(event)" class="space-y-3">
+          <div>
+            <label for="recParcelSelect" class="block text-xs font-semibold text-white/75 mb-1">Parcela Destino *</label>
+            <select id="recParcelSelect" required class="glass-input w-full rounded-xl px-3 py-2 text-sm"></select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="recTitle" class="block text-xs font-semibold text-white/75 mb-1">Insumo / Fórmula *</label>
+              <input type="text" id="recTitle" required placeholder="Ej: Urea 46%"
+                     class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+            </div>
+            <div>
+              <label for="recDoseHa" class="block text-xs font-semibold text-white/75 mb-1">Dosis (kg o L / ha) *</label>
+              <input type="number" id="recDoseHa" min="0.1" step="0.1" required value="150"
+                     class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+            </div>
+          </div>
+          <div>
+            <label for="recDate" class="block text-xs font-semibold text-white/75 mb-1">Fecha Programada *</label>
+            <input type="date" id="recDate" required class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label for="recNotes" class="block text-xs font-semibold text-white/75 mb-1">Ventana Climática e Indicaciones *</label>
+            <input type="text" id="recNotes" required placeholder="Ej: Aplicar con suelo húmedo y viento < 15 km/h"
+                   class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+          </div>
+          <button type="submit" class="btn-sage-pill w-full font-bold text-sm py-3 rounded-full">
+            Publicar Receta
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Crear / Editar Auditoría Técnica -->
+    <div id="modalAuditoria" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+      <div class="glass-card-strong rounded-3xl w-full max-w-sm p-5 space-y-3 max-h-[92vh] overflow-y-auto">
+        <div class="flex justify-between items-center">
+          <h3 id="modalAuditoriaTitle" class="font-serif-brand text-lg font-bold text-white">🔍 Nueva Auditoría</h3>
+          <button type="button" onclick="UI.closeModal('modalAuditoria')" class="text-white/60 hover:text-white font-bold text-lg">✕</button>
+        </div>
+        <form onsubmit="AgronomoModule.saveAuditoria(event)" class="space-y-3">
+          <input type="hidden" id="editAuditoriaId" value="">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="audTargetType" class="block text-xs font-semibold text-white/75 mb-1">Ámbito Auditado *</label>
+              <select id="audTargetType" onchange="AgronomoModule.populateAuditoriaTargets()" class="glass-input w-full rounded-xl px-3 py-2 text-xs font-medium">
+                <option value="Predio">🏡 Predio / Cuartel</option>
+                <option value="Labor">📝 Labor Agrícola</option>
+              </select>
+            </div>
+            <div>
+              <label for="audEstadoSelect" class="block text-xs font-semibold text-white/75 mb-1">Estado *</label>
+              <select id="audEstadoSelect" class="glass-input w-full rounded-xl px-3 py-2 text-xs font-medium">
+                <option value="EN_REVISION">⏳ En Revisión</option>
+                <option value="APROBADA">✅ Aprobada</option>
+                <option value="OBSERVADA">⚠️ Con Observaciones</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="audTargetSelect" class="block text-xs font-semibold text-white/75 mb-1">Seleccionar Predio o Labor *</label>
+            <select id="audTargetSelect" required class="glass-input w-full rounded-xl px-3 py-2 text-xs font-medium"></select>
+          </div>
+
+          <div>
+            <label for="audFechaInput" class="block text-xs font-semibold text-white/75 mb-1">Fecha de Auditoría *</label>
+            <input type="date" id="audFechaInput" required class="glass-input w-full rounded-xl px-3 py-2 text-xs">
+          </div>
+
+          <div>
+            <label for="audHallazgosInput" class="block text-xs font-semibold text-white/75 mb-1">Hallazgos y Evaluación Técnica *</label>
+            <textarea id="audHallazgosInput" rows="2" required placeholder="Ej: Cumplimiento de dosis y registro oportuno en bitácora."
+                      class="glass-input w-full rounded-xl px-3 py-2 text-xs resize-none"></textarea>
+          </div>
+
+          <div>
+            <label for="audAccionesInput" class="block text-xs font-semibold text-white/75 mb-1">Acciones Correctivas / Recomendadas</label>
+            <textarea id="audAccionesInput" rows="2" placeholder="Ej: Verificar calibración de equipo antes de próxima aplicación."
+                      class="glass-input w-full rounded-xl px-3 py-2 text-xs resize-none"></textarea>
+          </div>
+
+          <button type="submit" id="modalAuditoriaSubmitBtn" class="btn-sage-pill w-full font-bold text-sm py-3 rounded-full">
+            Guardar Auditoría
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Crear / Editar Seguimiento Técnico -->
+    <div id="modalSeguimiento" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+      <div class="glass-card-strong rounded-3xl w-full max-w-sm p-5 space-y-3 max-h-[92vh] overflow-y-auto">
+        <div class="flex justify-between items-center">
+          <h3 id="modalSeguimientoTitle" class="font-serif-brand text-lg font-bold text-white">📈 Nuevo Seguimiento</h3>
+          <button type="button" onclick="UI.closeModal('modalSeguimiento')" class="text-white/60 hover:text-white font-bold text-lg">✕</button>
+        </div>
+        <form onsubmit="AgronomoModule.saveSeguimiento(event)" class="space-y-3">
+          <input type="hidden" id="editSeguimientoId" value="">
+          <div>
+            <label for="segPredioSelect" class="block text-xs font-semibold text-white/75 mb-1">Predio Monitoreado *</label>
+            <select id="segPredioSelect" required class="glass-input w-full rounded-xl px-3 py-2 text-xs font-medium"></select>
+          </div>
+
+          <div>
+            <label for="segLaborSelect" class="block text-xs font-semibold text-white/75 mb-1">Labor / Actividad Asociada (Opcional)</label>
+            <select id="segLaborSelect" class="glass-input w-full rounded-xl px-3 py-2 text-xs font-medium"></select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="segEstadoSelect" class="block text-xs font-semibold text-white/75 mb-1">Estado de Avance *</label>
+              <select id="segEstadoSelect" class="glass-input w-full rounded-xl px-3 py-2 text-xs font-medium">
+                <option value="ÓPTIMO">✅ Óptimo</option>
+                <option value="EN_OBSERVACIÓN">👁️ En Observación</option>
+                <option value="REQUIERE_ACCIÓN">⚠️ Requiere Acción</option>
+              </select>
+            </div>
+            <div>
+              <label for="segFechaInput" class="block text-xs font-semibold text-white/75 mb-1">Fecha Control *</label>
+              <input type="date" id="segFechaInput" required class="glass-input w-full rounded-xl px-3 py-2 text-xs">
+            </div>
+          </div>
+
+          <div>
+            <label for="segObsInput" class="block text-xs font-semibold text-white/75 mb-1">Observaciones del Seguimiento *</label>
+            <textarea id="segObsInput" rows="2" required placeholder="Ej: Desarrollo radicular uniforme, humedad adecuada en perfil de suelo."
+                      class="glass-input w-full rounded-xl px-3 py-2 text-xs resize-none"></textarea>
+          </div>
+
+          <div>
+            <label for="segProximaInput" class="block text-xs font-semibold text-white/75 mb-1">Próxima Revisión Sugerida</label>
+            <input type="date" id="segProximaInput" class="glass-input w-full rounded-xl px-3 py-2 text-xs">
+          </div>
+
+          <button type="submit" id="modalSeguimientoSubmitBtn" class="btn-sage-pill w-full font-bold text-sm py-3 rounded-full">
+            Guardar Seguimiento
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Entregar / Editar Sugerencia sobre Labor Diaria -->
+    <div id="modalSugerenciaLabor" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+      <div class="glass-card-strong rounded-3xl w-full max-w-sm p-5 space-y-3 max-h-[92vh] overflow-y-auto">
+        <div class="flex justify-between items-center">
+          <h3 id="modalSugerenciaTitle" class="font-serif-brand text-lg font-bold text-white">💬 Sugerencia Técnica</h3>
+          <button type="button" onclick="UI.closeModal('modalSugerenciaLabor')" class="text-white/60 hover:text-white font-bold text-lg">✕</button>
+        </div>
+
+        <div id="sugLaborContextCard" class="bg-white/5 border border-white/10 rounded-2xl p-3 text-xs space-y-1"></div>
+
+        <form onsubmit="AgronomoModule.saveSugerenciaLabor(event)" class="space-y-3">
+          <input type="hidden" id="sugLaborIdInput" value="">
+          <div>
+            <label for="sugPrioridadSelect" class="block text-xs font-semibold text-white/75 mb-1">Nivel de Prioridad *</label>
+            <select id="sugPrioridadSelect" class="glass-input w-full rounded-xl px-3 py-2 text-xs font-medium">
+              <option value="NORMAL">🟢 Recomendación General</option>
+              <option value="PREVENTIVA">🟡 Observación Preventiva</option>
+              <option value="ALTA">🔴 Acción Prioritaria</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="sugTextoInput" class="block text-xs font-semibold text-white/75 mb-1">Sugerencia u Observación para el Agricultor *</label>
+            <textarea id="sugTextoInput" rows="3" required placeholder="Ej: Complementar esta fertilización con riego ligero en las próximas 24 h para mejorar absorción."
+                      class="glass-input w-full rounded-xl px-3 py-2 text-xs resize-none"></textarea>
+          </div>
+
+          <div id="sugHistorialBox" style="display:none;" class="bg-black/30 border border-white/10 rounded-2xl p-2.5 space-y-1.5">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-white/60">Historial de sugerencias en esta labor</span>
+            <div id="sugHistorialList" class="space-y-1 text-[10.5px] text-white/75 max-h-24 overflow-y-auto"></div>
+          </div>
+
+          <button type="submit" class="btn-sage-pill w-full font-bold text-sm py-3 rounded-full">
+            Guardar y Enviar al Agricultor
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Editar Perfil Agrónomo -->
+    <div id="modalEditarPerfil" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+      <div class="glass-card-strong rounded-3xl w-full max-w-sm p-5 space-y-3">
+        <div class="flex justify-between items-center">
+          <h3 class="font-serif-brand text-lg font-bold text-white">✏️ Editar Perfil</h3>
+          <button type="button" onclick="UI.closeModal('modalEditarPerfil')" class="text-white/60 font-bold text-lg">✕</button>
+        </div>
+        <form onsubmit="AgronomoModule.saveProfile(event)" class="space-y-3">
+          <div>
+            <label for="editAgroName" class="block text-xs font-semibold text-white/75 mb-1">Nombre y Título</label>
+            <input type="text" id="editAgroName" required class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label for="editAgroSpec" class="block text-xs font-semibold text-white/75 mb-1">Especialidad Agrícola</label>
+            <input type="text" id="editAgroSpec" required class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="editAgroZone" class="block text-xs font-semibold text-white/75 mb-1">Zona Cobertura</label>
+              <input type="text" id="editAgroZone" required class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+            </div>
+            <div>
+              <label for="editAgroReg" class="block text-xs font-semibold text-white/75 mb-1">N° Registro</label>
+              <input type="text" id="editAgroReg" required class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+            </div>
+          </div>
+          <div>
+            <label for="editAgroEmail" class="block text-xs font-semibold text-white/75 mb-1">Correo Profesional</label>
+            <input type="email" id="editAgroEmail" required class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+          </div>
+          <div class="bg-white/5 border border-white/10 p-2.5 rounded-xl text-[11px] text-white/70">
+            🔒 Rol <strong>AGRONOMO</strong> y estado de permisos protegidos por políticas RF-01.
+          </div>
+          <button type="submit" class="btn-sage-pill w-full font-bold text-sm py-3 rounded-full">
+            Guardar Cambios
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Umbrales Climáticos -->
+    <div id="modalUmbrales" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+      <div class="glass-card-strong rounded-3xl w-full max-w-sm p-5 space-y-3">
+        <div class="flex justify-between items-center">
+          <h3 class="font-serif-brand text-lg font-bold text-white">⚙️ Umbrales Climáticos</h3>
+          <button type="button" onclick="UI.closeModal('modalUmbrales')" class="text-white/60 font-bold text-lg">✕</button>
+        </div>
+        <form onsubmit="PrediosClimaModule.saveThresholds(event)" class="space-y-3">
+          <div>
+            <label for="threshFrost" class="block text-xs font-semibold text-white/75 mb-1">Alerta de Helada (°C o inferior)</label>
+            <input type="number" id="threshFrost" step="0.5" class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label for="threshHeat" class="block text-xs font-semibold text-white/75 mb-1">Alerta de Alta Temperatura (°C o superior)</label>
+            <input type="number" id="threshHeat" step="0.5" class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label for="threshRain" class="block text-xs font-semibold text-white/75 mb-1">Alerta Prob. Lluvia (%)</label>
+            <input type="number" id="threshRain" min="10" max="100" class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label for="threshWind" class="block text-xs font-semibold text-white/75 mb-1">Alerta Viento / Deriva (km/h)</label>
+            <input type="number" id="threshWind" min="5" max="100" class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+          </div>
+          <button type="submit" class="btn-sage-pill w-full font-bold text-sm py-3 rounded-full">
+            Aplicar Umbrales
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Inspector Backend FastAPI & SQL Server -->
+    <div id="modalSqlInspector" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+      <div class="glass-card-strong rounded-3xl w-full max-w-sm p-5 space-y-3 max-h-[90vh] overflow-y-auto">
+        <div class="flex justify-between items-center">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">FastAPI + pyodbc + SQL Server</span>
+            <h3 class="font-serif-brand text-lg font-bold text-white">🗄️ Consola AraucaniaAGR_DB</h3>
+          </div>
+          <button type="button" onclick="UI.closeModal('modalSqlInspector')" class="text-white/60 font-bold text-lg">✕</button>
+        </div>
+
+        <div class="bg-black/40 border border-white/10 rounded-2xl p-3 space-y-1.5 text-[11px]">
+          <div class="flex items-center justify-between">
+            <span class="text-white/60">Driver:</span>
+            <strong class="text-sky-200 font-mono">ODBC Driver 18 · pyodbc</strong>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-white/60">Estado Red / API:</span>
+            <strong id="sqlInspectorNetStatus" class="text-[#B2E32A]">Online · Conectado</strong>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-white/60">Sesión Local (Offline-First):</span>
+            <strong id="sqlInspectorSessionStatus" class="text-[#d7e7c8]">Persistida sin clave</strong>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-2">
+            <span class="block text-[10px] text-white/55">dbo.Predios</span>
+            <strong id="sqlCountPredios" class="text-base font-bold text-white">0</strong>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-2">
+            <span class="block text-[10px] text-white/55">dbo.Insumos</span>
+            <strong id="sqlCountInsumos" class="text-base font-bold text-white">0</strong>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-2">
+            <span class="block text-[10px] text-white/55">dbo.Labores</span>
+            <strong id="sqlCountLabores" class="text-base font-bold text-white">0</strong>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-white/80">Últimas transacciones T-SQL / API</span>
+            <button type="button" onclick="SyncEngine.syncAll()" class="text-[10.5px] font-bold text-[#B2E32A] underline">
+              Forzar Sync
+            </button>
+          </div>
+          <div id="sqlActivityLog" class="bg-black/55 border border-white/10 rounded-2xl p-3 font-mono text-[10px] text-emerald-200 space-y-2 max-h-48 overflow-y-auto">
+          </div>
+        </div>
+
+        <button type="button" onclick="UI.closeModal('modalSqlInspector')" class="btn-sage-pill w-full font-bold text-xs py-2.5 rounded-full">
+          Cerrar Consola
+        </button>
+      </div>
+    </div>
+
+    <!-- Notificación Toast Glassmorphism -->
+    <div id="toastMsg" role="status" aria-live="polite"
+         class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-[#0d1f12]/95 border border-[#B2E32A]/40 text-[#e1ede4] text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 z-50 text-center max-w-[90%]">
+    </div>
+
+  </div>
+
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/calculadora.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
